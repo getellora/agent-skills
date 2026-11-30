@@ -156,7 +156,7 @@ the draft passes. There is no separate verify call.
    `keep_rewriting` (with `rewrite_guidance`) until the pass limit, then
    `diminishing_returns` without `rewrite_guidance`. Follow `next_action` in
    either case. `learning_event` is `recorded`, or `nothing_to_learn` when the
-   pass resolved no findings or repeats an earlier result. A recorded event does not edit the profile. It
+   round fixed no findings or repeats an earlier result. A recorded event does not edit the profile. It
    feeds later rewrite guidance for that profile, so for a test or dry run, use
    a scratch profile, not a writer's real one.
 

@@ -1,6 +1,6 @@
 {
   "name": "ellora",
-  "version": "1.7.1",
+  "version": "1.7.2",
   "description": "Brand-voice QA, desloping, and writing-brief review for everything your agent writes. Connects the hosted Ellora MCP server and runs the review loop before a draft is shown.",
   "mcpServers": {
     "ellora": {
