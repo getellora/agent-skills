@@ -17,7 +17,7 @@ description: >-
   not wait for the user to ask.
 metadata:
   author: Ellora
-  version: "1.7.1"
+  version: "1.8.0"
 ---
 
 # Ellora
@@ -258,10 +258,11 @@ different, follow this skill and `next_action`.
      samples of the team's own writing. Then use the `voice_profile_id` it
      returns. Do not send the user to another place to make one.
 
-   Never review without a voice profile. The id must belong to a saved,
-   active profile. If the user is not an admin and no profile exists, stop.
-   Tell the user that an admin must make a profile first. Do not try to get
-   around this.
+   If no profile exists and nobody can make one now, go on without one:
+   leave `voice_profile_id` out in step 3. The review then runs every check
+   except VoiceDNA, and its `voice_profile_note` asks you to offer building a
+   profile once the draft is delivered. Never make up samples to build one.
+   A `voice_profile_id` you do send must belong to a saved, active profile.
 2. **Select a writing brief.** Call `ellora_briefs_fetch_active` and use the
    same steps. If no brief exists, make an inline `writing_brief_json` for
    this session only. Ellora does not save it. If the user wants to keep a
