@@ -66,8 +66,9 @@ the draft passes. There is no separate verify call.
    - More than one → ask the user which one this piece is for.
    - None → a team admin can create one with `ellora_profile_create` from
      2-20 samples of the team's own writing, then use the id it returns. If
-     they aren't a team admin, tell them a profile has to exist first — you
-     can't run VoiceDNA without one.
+     nobody can make one now, start the session without `voice_profile_id`:
+     every check but VoiceDNA still runs, and once the draft is delivered,
+     offer to build a profile as the response's `voice_profile_note` says.
 
 2. **Pick a writing brief.** Call `ellora_briefs_fetch_active`. Same pattern:
    one → use it; several → ask; none → construct an inline `writing_brief_json`
@@ -79,7 +80,7 @@ the draft passes. There is no separate verify call.
    `writing_brief_json`.
 
 3. **Start the session.** Call `ellora_session_start` with the chosen
-   `voice_profile_id` and `writing_brief_id` / `writing_brief_json`. These
+   `voice_profile_id` (if any) and `writing_brief_id` / `writing_brief_json`. These
    are **locked for the whole session** — every later call reuses them.
    Keep the returned `content_session_id` and pass it to every call below,
    for this one piece of content. The response also tells you
