@@ -150,8 +150,10 @@ the draft passes. There is no separate verify call.
    session's first review, that same response includes a `verification`
    block comparing the final text against the session's original content —
    and, on success against a saved profile, a `learning_event`. There is no
-   separate verify call to make. Stop and deliver once you see
-   `verification.passed: true` and no judgment-required finding is open (step 6).
+   separate verify call to make. Stop once the response has `done: true`:
+   deliver that draft unchanged and do not call `ellora_review` again for it
+   (a clean first review is done too). A judgment-required finding keeps
+   `done` false until a person decides (step 6).
    A failed verify records no `learning_event` and sets
    top-level `passed` to `false`. `convergence_recommendation` becomes
    `keep_rewriting` (with `rewrite_guidance`) until the pass limit, then
