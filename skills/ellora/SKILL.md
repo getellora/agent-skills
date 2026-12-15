@@ -17,7 +17,7 @@ description: >-
   not wait for the user to ask.
 metadata:
   author: Ellora
-  version: "1.8.1"
+  version: "1.8.2"
 ---
 
 # Ellora
