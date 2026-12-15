@@ -88,6 +88,12 @@ the draft passes. There is no separate verify call.
    extra words with their usual count per 400 words: keep that rate, never
    strip their words out or add more, and use a `signature_phrases` entry
    only where it fits.
+   It also returns `flow_check`: one question to ask of your own draft
+   before each `ellora_review` call (does every sentence follow from the one
+   before it?), with examples. Fix a break by moving the sentence, putting
+   back what a cut removed, or adding one short bridge with no new number
+   and no new negative; never invent a fact. It is guidance, never checked,
+   and a draft that comes back `done: true` is still delivered unchanged.
    - Pass `writing_brief_json` as a JSON **object**, never as a stringified
      one. Required fields: `version` (`"1"`), `audience`, `intent`, `format`.
    - `format` must be one of: `general`, `social`, `deck`, `outreach`,

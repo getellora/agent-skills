@@ -17,7 +17,7 @@ description: >-
   not wait for the user to ask.
 metadata:
   author: Ellora
-  version: "1.8.1"
+  version: "1.8.2"
 ---
 
 # Ellora
@@ -288,6 +288,11 @@ different, follow this skill and `next_action`.
    with how many they usually use in 400 words. Keep their rate when you
    write: do not strip these words out, and do not pile them on. A phrase
    under `signature_phrases` is a preference, never a requirement.
+   It also carries `flow_check`: one question to ask of your own draft
+   before each review call. Does every sentence follow from the one before
+   it? Fix a break by moving the sentence, putting back what a cut removed,
+   or adding one short bridge with no new number and no new negative. Never
+   invent a fact. Ellora does not check this and it never fails a review.
 4. **Get positioning (optional).** Before you write, you can call
    `ellora_positioning_recommendations`. Its advice is advisory only.
 5. **Review.** Call `ellora_review` with the `content_session_id` and the
