@@ -17,7 +17,7 @@ description: >-
   not wait for the user to ask.
 metadata:
   author: Ellora
-  version: "1.8.0"
+  version: "1.8.1"
 ---
 
 # Ellora
@@ -87,8 +87,8 @@ Send the user to https://app.getellora.com/register and tell them to select
 **Create account**. The user then:
 
 1. Enters their email address.
-2. Accepts the Terms (https://getellora.com/terms/) and the Privacy Policy
-   (https://getellora.com/privacy/).
+2. Accepts the Terms (https://getellora.com/legal/app/terms/) and the Privacy Policy
+   (https://getellora.com/legal/app/privacy/).
 3. Enters the code or opens the magic link from the email.
 
 The user must read and accept the terms. Do not accept the terms, tick the
@@ -299,9 +299,12 @@ different, follow this skill and `next_action`.
    current draft as `content`. Do not send a profile or a brief, because the
    session already has them. `content` can have up to 100,000 characters.
    Split longer text into successive parts.
-6. **Read `convergence_recommendation`, then do what `next_action` says.**
-   These are two fields. `convergence_recommendation` is `keep_rewriting`,
-   `ready_to_verify` or `diminishing_returns`. `next_action` tells you what
+6. **Read `done`, `convergence_recommendation` and `next_action`.**
+   When `done` is `true`, the draft is finished: deliver it to the user
+   unchanged and stop. Do not rewrite it and do not call `ellora_review`
+   again for it. Otherwise read the other two fields.
+   `convergence_recommendation` is `keep_rewriting`, `ready_to_verify` or
+   `diminishing_returns`. `next_action` tells you what
    to do next. Each item below is one `convergence_recommendation` value. For
    every value, follow `next_action`.
    - `keep_rewriting`: mandatory findings are open, or a verification failed
