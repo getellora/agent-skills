@@ -53,6 +53,8 @@ claude.ai, Claude Desktop and Cowork: open **Customize > Plugins > Add > Add mar
 
 ChatGPT: install Ellora from the [ChatGPT plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6ad60044b6b88191b9aae935d686d193).
 
+Perplexity: connect Ellora from the [Perplexity connector directory](https://www.perplexity.ai/plugins/connectors/ellora).
+
 Any other app that supports MCP: add this server, then add the skills.
 
 ```json
