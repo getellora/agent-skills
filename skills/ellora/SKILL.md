@@ -298,7 +298,10 @@ different, follow this skill and `next_action`.
 5. **Review.** Call `ellora_review` with the `content_session_id` and the
    current draft as `content`. Do not send a profile or a brief, because the
    session already has them. `content` can have up to 100,000 characters.
-   Split longer text into successive parts.
+   Split longer text into successive parts. When `ellora_session_start`
+   returned `zdr_enabled: true` (Zero Data Retention), pass the session's
+   first draft as `original_content` on subsequent passing `ellora_review`
+   calls so regression verification can run without server-side draft storage.
 6. **Read `done`, `convergence_recommendation` and `next_action`.**
    When `done` is `true`, the draft is finished: deliver it to the user
    unchanged and stop. Do not rewrite it and do not call `ellora_review`

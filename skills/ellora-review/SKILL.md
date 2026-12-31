@@ -104,7 +104,10 @@ the draft passes. There is no separate verify call.
    drafting. Its output is advisory and never changes `ellora_review`.
 
 5. **Review.** Call `ellora_review` with the `content_session_id` and the
-   current draft as `content`.
+   current draft as `content`. When `ellora_session_start` returned
+   `zdr_enabled: true` (Zero Data Retention), pass the session's first draft
+   as `original_content` on subsequent passing `ellora_review` calls so
+   regression verification can run without server-side draft storage.
 
 6. **Read `convergence_recommendation`, then do what `next_action` says.**
    Separate fields: `convergence_recommendation` is `keep_rewriting`,
