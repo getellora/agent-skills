@@ -20,6 +20,13 @@
     "editing"
   ],
   "extensions": {
+    "com.nousresearch.hermes": {
+      "servers": {
+        "ellora": {
+          "trust": "untrusted"
+        }
+      }
+    },
     "com.openai": {
       "interface": {
         "displayName": "Ellora",

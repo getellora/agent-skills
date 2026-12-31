@@ -73,7 +73,7 @@ npx skills add getellora/agent-skills
 ```
 
 <details>
-<summary>Steps for Cursor, VS Code, Codex, OpenCode, Gemini CLI, Cline and Grok</summary>
+<summary>Steps for Cursor, VS Code, Codex, OpenCode, Gemini CLI, Hermes, Cline and Grok</summary>
 
 **Cursor.** Open this link, or add the JSON block above to `~/.cursor/mcp.json`:
 
@@ -127,6 +127,14 @@ gemini extensions install https://github.com/getellora/agent-skills
 ```
 
 Then run `/mcp auth ellora` in Gemini CLI.
+
+**Hermes.** Add the MCP server with OAuth:
+
+```bash
+hermes mcp add ellora --url https://api.getellora.com/v1/external/mcp --auth oauth
+```
+
+Then add the skills with `npx skills add getellora/agent-skills`.
 
 **Cline.** Use the JSON block above. Cline needs `streamableHttp`, not `http`. On first connect, select **Authenticate**.
 
